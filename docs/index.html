@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ed">
+<title>Band · Doomerpop</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="player.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="./"><img src="mark.svg" width="43" alt="">Band</a>
+  <div class="master">
+    <button id="midi" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 22v-4h4v4M6 12h.1M8 8h.1M12 6h.1M16 8h.1M18 12h.1"/></svg>
+      MIDI
+    </button>
+    <label title="Master volume">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg>
+      <input type="range" id="volume" max="100" aria-label="Volume" value="70">
+    </label>
+    <button id="help" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 1.8M12 17h.01"/></svg></button>
+  </div>
+</header>
+<main>
+  <nav aria-label="Instruments">
+    <h2>Instruments <span>08</span></h2>
+    <div id="instruments"></div>
+    <select id="picker" aria-label="Instrument"></select>
+  </nav>
+  <section>
+    <div id="stage">
+      <img id="photo" alt="">
+      <div class="caption">
+        <div id="category"></div>
+        <h1 id="name"></h1>
+        <div id="detail"></div>
+      </div>
+      <div class="monitor"><canvas width="380" height="86"></canvas><output id="notes"></output></div>
+    </div>
+    <div class="panel">
+      <div class="controls">
+        <div id="octave">
+          <button id="lower" aria-label="Lower octave">−</button>
+          <span id="range"></span>
+          <button id="higher" aria-label="Higher octave">+</button>
+        </div>
+        <label>Velocity <input id="velocity" type="range" min="1" max="127" value="88"><output id="strength">88</output></label>
+        <button id="sustain" aria-pressed="false">Sustain</button>
+        <button id="stop" title="Stop all sounds (Esc)" aria-label="Stop all sounds"><span></span>Stop</button>
+      </div>
+      <div id="surface" role="group" aria-label="Play notes"></div>
+    </div>
+    <div class="hints">
+      <span id="hint"></span>
+      <span id="status" role="status"></span>
+    </div>
+  </section>
+</main>
+<footer><span>Doomerpop</span><a href="https://github.com/doomerpop/band">GitHub ↗</a></footer>
+<dialog aria-labelledby="title">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2 id="title">How to play</h2>
+  <p>Choose an instrument, then tap, drag or press the letters shown on its keys. Hold multiple keys to play a chord. Adjust velocity for a softer or harder attack.</p>
+  <p><kbd>←</kbd> <kbd>→</kbd> Shift the keyboard by an octave.</p>
+  <p><kbd>Space</kbd> Hold the sustain pedal. Click Sustain to latch it.</p>
+  <p><kbd>Esc</kbd> Stop all sounds and release sustain.</p>
+  <p>Use <b>MIDI</b> to connect a controller in a compatible browser. Note velocity and sustain pedal work across the instrument’s full range. The kit uses General MIDI percussion notes.</p>
+  <p>Sounds load on demand. A first note can take a moment on a slow connection.</p>
+</dialog>
+<noscript>Enable JavaScript to play Band.</noscript>
+</body>
+</html>

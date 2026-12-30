@@ -1,0 +1,132 @@
+:root { --ink:#232421; --line:#d5d3cc; --orange:#e94e22; --mono:ui-monospace,"SFMono-Regular",Consolas,monospace; color:var(--ink); background:#f5f3ed; font:15px Arial,Helvetica,sans-serif }
+* { box-sizing:border-box }
+body { width:min(1200px,92%); margin:auto }
+button,input,select { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation }
+button { border:0; background:none; padding:0 }
+button:disabled { opacity:.3; cursor:default }
+button:focus-visible, a:focus-visible, select:focus-visible { outline:3px solid var(--orange); outline-offset:3px }
+a { color:inherit; text-decoration:none }
+header, .logo, .master, label, #midi, .controls, #octave, #stop, .hints, footer, nav h2, .monitor { display:flex; align-items:center }
+header, .hints, footer, nav h2 { justify-content:space-between }
+header { padding:26px 0 24px; border-bottom:1px solid var(--line) }
+.logo { gap:12px; font-weight:900; font-size:40px; line-height:1; letter-spacing:-2.7px }
+.master { gap:26px }
+svg { width:21px; height:21px; display:block; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8 }
+#midi, #sustain, #stop { gap:8px; font-weight:600; font-size:14px; border:1px solid #ceccc6; border-radius:8px; padding:0 15px; height:38px }
+#midi svg { width:18px }
+#midi:hover,#sustain:hover,#stop:hover,#octave button:hover:not(:disabled) { background:#0001 }
+#midi[aria-pressed=true], #sustain[aria-pressed=true] { background:#262724; color:white; border-color:#262724 }
+label { gap:12px; font-weight:500; font-size:14px }
+input[type=range] { margin:0; appearance:none; width:106px; height:24px; background:linear-gradient(to right,var(--ink) var(--value),#ceccc5 var(--value)) center/100% 4px no-repeat }
+input[type=range]::-webkit-slider-thumb { appearance:none; width:14px; height:14px; background:var(--ink); border-radius:50% }
+input[type=range]::-moz-range-thumb { background:var(--ink); border:0; border-radius:50% }
+main { display:grid; grid-template-columns:24% 1fr; gap:3.4%; margin:32px 0 }
+nav h2, #category, footer { font:bold 12px var(--mono); text-transform:uppercase; letter-spacing:1.6px }
+nav h2 { margin:4px 2px 16px }
+nav h2 span { color:#827f77; letter-spacing:0 }
+#instruments { display:grid; gap:5px }
+.item { display:flex; align-items:center; width:100%; text-align:left; gap:15px; padding:10px; border:1px solid transparent; border-radius:12px }
+.item:hover { background:#ebe8df }
+.item[aria-pressed=true] { background:white; border-color:#d9d6cd; box-shadow:0 2px 5px #2722150a }
+.item img { width:52px; height:52px; border-radius:7px; object-fit:cover }
+.item b { display:block; font-size:17px; letter-spacing:-.5px }
+.item small { display:block; color:#73716b; margin-top:5px; font-size:13px }
+.item[aria-pressed=true]::after { content:""; margin-left:auto; margin-right:6px; width:9px; height:9px; border-radius:50%; background:var(--orange) }
+#picker { display:none }
+section { min-width:0 }
+#stage { background:#111218; border-radius:18px; position:relative; height:clamp(288px,26vw,350px); color:#fff; overflow:hidden }
+#photo { position:absolute; height:100%; width:69%; object-fit:cover; right:0; mask-image:linear-gradient(to right,transparent,#000 33%); user-select:none }
+#stage.portrait #photo { width:auto; max-width:50%; right:6%; mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent) }
+.portrait { background:linear-gradient(125deg,#101117,#26262b)!important }
+.caption, .monitor { position:absolute; left:5% }
+.caption { top:16% }
+#category { color:#ff8356 }
+h1 { font:normal clamp(44px,5vw,74px)/1 Georgia,serif; letter-spacing:-.055em; margin:16px 0; text-shadow:0 2px 24px #0005 }
+#detail { color:#dddcd8; font-size:16px }
+.monitor { bottom:10%; gap:18px; font:16px var(--mono); color:white }
+canvas { width:160px; height:40px }
+.panel { margin-top:18px; background:#e9e6de; border-radius:16px; padding:0 20px 20px; border:1px solid #dad6cc }
+.controls { min-height:78px; gap:18px }
+.controls label { margin-left:auto }
+#strength { font:13px var(--mono); width:3ch }
+#octave button { width:34px; height:34px; border-radius:7px; font-size:21px; background:#fcfaf5; box-shadow:0 1px 2px #0002 }
+#range { text-align:center; font:14px var(--mono); width:96px }
+#sustain::before { content:""; display:inline-block; width:7px; height:7px; margin-right:8px; border-radius:50%; background:#aaa9a4; vertical-align:2px }
+#sustain[aria-pressed=true]::before, #stop span { background:var(--orange) }
+#stop span { width:10px; height:10px; border-radius:2px }
+#surface { height:clamp(180px,16vw,218px); position:relative; display:flex; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent }
+.key { flex:1; box-shadow:inset 0 -6px #dad8d1, inset 0 -7px #c8c5bb,0 2px 2px #0002; border:1px solid #aaa89f; border-radius:5px 5px 9px 9px; background:linear-gradient(#eae8e2,#fff 12%,#fffcf6); position:relative; min-width:0 }
+.key.black { position:absolute; top:0; transform:translateX(-50%); z-index:1; height:60%; border-color:#151513; background:linear-gradient(#181916,#323330); color:#e3e2dc; box-shadow:inset 0 -7px #171716,inset 0 -9px #4e4e4c,0 4px 4px #0004 }
+.key span,.key small { position:absolute; bottom:29px; left:50%; transform:translateX(-50%); font:14px var(--mono) }
+.key small { bottom:12px; font-size:10px; color:#8a877f }
+.black span { bottom:17px; font-size:12px }
+#surface .active { background:#f76938; color:white; box-shadow:inset 0 -3px #c83c10 }
+.active small { color:white }
+#surface.pads { display:grid; grid-template-columns:repeat(5,1fr); gap:9px; height:230px }
+.pad { font-weight:bold; background:#fffdf7; box-shadow:inset 0 -4px #d3cfc6; border-radius:8px; font-size:14px }
+.pad span { display:block; font:12px var(--mono); margin-bottom:6px; opacity:.65 }
+.hints { margin:18px 2px; font-size:13px; color:#66645e; gap:15px; flex-wrap:wrap }
+#status { font:12px var(--mono) }
+#status.error { color:#b53712 }
+footer { border-top:1px solid var(--line); color:#74716b; font-size:11px; padding:22px 0 }
+footer a:hover,#help:hover { color:var(--orange) }
+dialog { border:0; border-radius:16px; max-width:min(440px,94vw); padding:28px; line-height:1.5; color:inherit; background:#f5f3ed }
+dialog::backdrop { background:#1119 }
+dialog button { float:right; font-size:24px }
+dialog h2 { margin:0 }
+kbd { font:12px var(--mono); background:white; padding:3px 6px; border:1px solid var(--line); border-radius:4px }
+[hidden] { display:none!important }
+@media(max-width:1080px) {
+  .controls { gap:9px }
+  .controls input { width:78px }
+  .item { gap:9px; padding:8px }
+  .item img { width:44px; height:44px }
+  .item b { font-size:15px }
+  #sustain,#stop { padding:0 10px }
+  .panel { padding:0 12px 14px }
+  #range { width:76px }
+}
+@media(max-width:940px) {
+  main { display:block; margin:18px 0 }
+  nav { margin-bottom:16px }
+  nav h2,#instruments { display:none }
+  #picker { display:block; width:100%; padding:10px; font-size:16px; background:white; border:1px solid var(--line); border-radius:8px; font-weight:bold; height:44px }
+  header { padding:18px 0 }
+}
+@media(max-width:680px) {
+  .logo { font-size:30px; gap:7px }
+  .logo img { width:30px }
+  .master { gap:14px }
+  .master label { gap:6px }
+  input[type=range] { width:62px }
+  #midi { padding:0 8px; font-size:12px; gap:4px; height:32px }
+  #stage { height:210px; border-radius:12px }
+  #photo { width:70%; right:-8%; mask-image:linear-gradient(to right,transparent,#000 42%) }
+  #stage.portrait #photo { width:47%; right:0 }
+  .caption { top:14% }
+  #category { font-size:10px; letter-spacing:1px }
+  h1 { font-size:clamp(32px,8vw,44px); margin:12px 0 }
+  #detail { font-size:13px; max-width:145px; line-height:1.4 }
+  .monitor { bottom:6%; font-size:12px; gap:10px }
+  canvas { width:90px }
+  .controls { padding:12px 0; gap:10px 6px; display:grid; grid-template-columns:1fr auto }
+  #stop,#sustain { height:32px; font-size:12px; justify-content:center }
+  .controls label { margin:0; gap:6px; font-size:12px }
+  .controls input { width:70px }
+  #range { font-size:12px; width:70px }
+  .panel { margin-top:12px }
+  #surface { height:164px }
+  #surface.pads { height:204px; gap:4px }
+  .pad { font-size:11px; font-weight:500 }
+  .key span { font-size:12px }
+  .black span { font-size:10px }
+}
+@media(max-width:360px) {
+  .master { gap:9px }
+  .master input[type=range] { width:46px }
+  .controls input[type=range] { width:52px }
+  #octave button { width:28px; height:30px }
+  #range { width:61px; font-size:11px }
+  .controls label { gap:4px }
+  .pad { font-size:10px }
+}
