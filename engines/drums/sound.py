@@ -33,6 +33,7 @@ with tempfile.TemporaryDirectory() as t:
             str(src / "drum.c"),
             "-o",
             str(lib),
+            "-lm",
         ],
         check=True,
     )
